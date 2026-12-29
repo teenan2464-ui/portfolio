@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文件關聯分析｜Tina Liu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=20261229165507">
+</head>
+<body class="case-page">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Tina Liu</a>
+    <nav class="nav" id="nav">
+      <a href="../index.html#about">關於我</a>
+      <a href="../index.html#experience">工作經歷</a>
+      <details class="menu">
+        <summary>作品</summary>
+        <div class="menu-panel">
+          <a href="warehouse.html">出入庫管理功能</a>
+          <a href="document-compare.html">文件關聯分析</a>
+          <a href="customer-journey.html">顧客消費歷程管理平台</a>
+          <a href="medreminder.html">用藥提醒App</a>
+          <a href="contract.html">工程管理系統</a>
+        </div>
+      </details>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="../en/work/document-compare.html" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+      <a class="btn btn-primary btn-sm" href="#contact">與我聯繫</a>
+      <button class="nav-toggle" aria-label="開啟選單" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="project" id="overview">
+    <div class="wrap">
+      <a class="back" href="../index.html#work">← 作品</a>
+      <div class="project-grid">
+        <div class="project-text">
+          <h1 class="project-title"><span>把找文件交給系統，判斷留給人的</span>文件關聯分析</h1>
+          <p class="project-lead">專案原本是既有系統的介面改版。透過五次使用者訪談，我發現使用者大部分的時間都花在逐一比對文件，因此推動成流程優化：輸入關鍵字就能找出關聯文件並排對照，讓使用者專注在需要判斷的地方。</p>
+          <dl class="project-meta"><div><dt>角色</dt><dd>UI/UX 設計師（使用者訪談、流程與介面設計）</dd></div><div><dt>團隊</dt><dd>1 PM、1 UI/UX、2 工程師</dd></div><div class="meta-tools"><dt>工具</dt><dd><span><img src="../assets/img/tool-figma.svg?v=20261229165507" width="18" height="18" alt="">Figma</span><span><img src="../assets/img/tool-jira.svg?v=20261229165507" width="18" height="18" alt="">Jira</span></dd></div><div><dt>時間</dt><dd>2025.03 — 07（4 個月）</dd></div><div><dt>狀態</dt><dd>已上線</dd></div><div><dt>備註</dt><dd>保密專案，畫面與內容皆經去識別化</dd></div></dl>
+        </div>
+        <figure class="project-cover"><img class="shot" src="../assets/img/dc-graph.png" width="1440" height="900" alt="關聯圖畫面：左側是主文件，右側以主文件為中心展開關聯文件，已勾選 3 筆準備對比"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="scenes" id="scenes" aria-labelledby="scenes-title">
+    <div class="wrap">
+      <h2 class="marker-title" id="scenes-title">使用者訪談</h2>
+      <p class="scenes-lead">我透過五次訪談，了解資訊架構、釐清作業流程，並找出操作痛點。訪談後發現，大部分的時間都花在比對文件。</p>
+      <div class="core dc-old">
+        <div class="dc-old-text">
+          <p class="core-label">舊版的問題</p>
+          <h3 class="core-title">開多個分頁，靠肉眼來回比對</h3>
+          <ul><li><b>格式不同</b>文件格式不一，難以直接對照。</li><li><b>來回切換</b>舊版一次只能開啟一份文件，需要開多個分頁反覆切換。</li><li><b>容易看漏</b>逐份、逐行靠肉眼比對，耗時又容易遺漏。</li></ul>
+        </div>
+        <div class="ba-tabs"><figure><img src="../assets/img/dc-before1.png" width="600" height="375" alt="分頁 1 是當天文件，內容為表格" loading="lazy"><figcaption>表格型文件</figcaption></figure><svg class="ba-swap" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h21M20 5l6 6-6 6M27 21H6M12 15l-6 6 6 6"/></svg><figure><img src="../assets/img/dc-before2.png" width="600" height="375" alt="分頁 2 是過去文件，內容為圖文" loading="lazy"><figcaption>圖文型文件</figcaption></figure></div>
+      </div>
+      <div class="core dc-insight">
+        <h3 class="core-title">從訪談發現，到設計決策</h3>
+        <p class="highlights-lead">把訪談中看到的問題，轉換成對應的設計。</p>
+        <div class="core-why core-logic"><ol class="logic-list"><li><span class="logic-if">大部分的時間花在逐一對照</span><span class="logic-then">輸入關鍵字找出關聯文件，並用關聯圖呈現先後順序</span></li><li><span class="logic-if">文件格式不同，難以直接對照</span><span class="logic-then">以關鍵字作為共同線索，相同關鍵字用同一種顏色標示</span></li><li><span class="logic-if">開兩個分頁來回切換，容易看漏</span><span class="logic-then">主文件固定在左側，與比對文件並排顯示</span></li><li><span class="logic-if">內容相同，不代表是同一件事</span><span class="logic-then">系統只負責找出與標示，由使用者做最後判斷</span></li></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="highlights" id="highlights" aria-labelledby="highlights-title">
+    <div class="wrap">
+      <h2 class="marker-title" id="highlights-title">設計解法</h2>
+      <div class="core">
+        <p class="core-label">核心流程</p>
+        <h3 class="core-title">從找文件到並排對照，在同一個畫面完成</h3>
+        <p class="highlights-lead">把原本分散在多個分頁的動作，整合成四個步驟，主文件全程留在畫面左側。</p>
+        <ol class="flow-grid">
+          <li><img class="shot" src="../assets/img/dc-step1.png" width="1140" height="750" alt="主文件畫面，右上角有「對比」按鈕" loading="lazy"><h4><span>01</span>在主文件點「對比」</h4><p>從正在閱讀的文件直接開始，不需要離開頁面。</p></li>
+          <li><img class="shot" src="../assets/img/dc-step2.png" width="1140" height="750" alt="左側主文件，右側輸入關鍵字 A、B、C，已輸入 3 個、上限 5 個" loading="lazy"><h4><span>02</span>輸入關鍵字</h4><p>畫面分為左右兩側，邊看主文件邊輸入，最多 5 個關鍵字。</p></li>
+          <li><img class="shot" src="../assets/img/dc-step3.png" width="1140" height="750" alt="左側主文件，右側關聯圖已勾選 3 筆文件" loading="lazy"><h4><span>03</span>挑選關聯文件</h4><p>系統產生關聯圖，也可切換成列表，由關聯高排到低，最多勾選 5 筆。</p></li>
+          <li><img class="shot" src="../assets/img/dc-step4.png" width="1140" height="750" alt="左側主文件與右側文件 1 並排，相同關鍵字以黃、綠、粉紅標示" loading="lazy"><h4><span>04</span>並排對照</h4><p>左側主文件、右側比對文件，以分頁切換，相同關鍵字自動標示。</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="devnotes" id="results" aria-labelledby="results-title">
+    <div class="wrap">
+      <h2 class="marker-title" id="results-title">成果</h2>
+      <p class="ba-quote">上線後，使用者回饋這個功能<strong>大幅加快了工作進度</strong>，能把時間留給真正需要專業判斷的地方。</p>
+      <div class="ba dc-block">
+        <div class="ba-card ba-before">
+          <p class="ba-label">改版前</p>
+          <h3>來回切換，靠肉眼比對</h3>
+          <div class="ba-art ba-tabs"><figure><img src="../assets/img/dc-before1.png" width="600" height="375" alt="分頁 1 是當天文件，內容為表格" loading="lazy"><figcaption>表格型文件</figcaption></figure><svg class="ba-swap" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h21M20 5l6 6-6 6M27 21H6M12 15l-6 6 6 6"/></svg><figure><img src="../assets/img/dc-before2.png" width="600" height="375" alt="分頁 2 是過去文件，內容為圖文" loading="lazy"><figcaption>圖文型文件</figcaption></figure></div>
+          <ul><li>逐份翻找過去的相關文件</li><li>開多個分頁，反覆切換查看</li><li>逐行比對，容易看漏</li></ul>
+        </div>
+        <div class="ba-card ba-after">
+          <p class="ba-label">改版後</p>
+          <h3>同一個畫面，並排對照</h3>
+          <div class="ba-art"><img src="../assets/img/dc-step4.png" width="1140" height="750" alt="主文件與關聯文件並排，相同關鍵字以顏色標示" loading="lazy"></div>
+          <ul><li>輸入關鍵字，關聯圖列出相關文件</li><li>並排顯示，最多可選 5 筆切換對照</li><li>相同關鍵字自動用顏色標示</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="case-next" id="more-work">
+      <a href="warehouse.html"><small>← 上一個案例</small><b>出入庫管理功能</b></a>
+      <a href="customer-journey.html" class="next"><small>下一個案例 →</small><b>顧客消費歷程管理平台</b></a>
+    </nav>
+  </div>
+
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <h2>一起聊聊吧</h2>
+      <p>歡迎來信討論職缺或合作機會。</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary copy-email" data-email="teenan2464@gmail.com" aria-label="複製信箱 teenan2464@gmail.com">teenan2464@gmail.com<svg class="ic-copy" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="ic-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/tinaliu0924" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="https://pda.104.com.tw/profile/share/jMb54TRcP936XUCWnrE7rLWxZDucCPmJ" target="_blank" rel="noopener">104 履歷 ↗</a>
+      </div>
+      <p class="copy-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<nav class="toc" id="toc" aria-label="本頁目錄">
+  <ol class="toc-list" id="toc-list">
+    <li><a href="#overview" data-sections="overview">專案介紹</a></li>
+    <li><a href="#scenes" data-sections="scenes">使用者訪談</a></li>
+    <li><a href="#highlights" data-sections="highlights">設計解法</a></li>
+    <li><a href="#results" data-sections="results more-work">成果</a></li>
+  </ol>
+</nav>
+
+<footer class="site-footer">© 2026 Tina Liu · <a href="mailto:teenan2464@gmail.com">teenan2464@gmail.com</a></footer>
+<script src="../assets/site.js?v=20261229165507"></script>
+  <script src="../assets/gc.js?v=20261229165507"></script>
+</body>
+</html>

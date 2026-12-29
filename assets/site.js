@@ -364,7 +364,7 @@ document.querySelectorAll('[data-proto-open]').forEach((opener) => {
   align();
 })();
 
-// 出入庫管理系統：入倉操作動畫。第一版每一步都要用滑鼠點欄位；第二版掃描後自動帶入、游標自動跳到下一個欄位
+// 出入庫管理功能：入倉操作動畫。第一版每一步都要用滑鼠點欄位；第二版掃描後自動帶入、游標自動跳到下一個欄位
 document.querySelectorAll('.wh-demo').forEach((fig) => {
   const v = fig.dataset.version;
   const frame = fig.querySelector('.whd-frame');

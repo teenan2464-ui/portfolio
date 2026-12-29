@@ -1145,3 +1145,94 @@ html[lang="en"] .whd-stage, html[lang="en"] .cjd-stage { font-family: "Inter", "
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%), linear-gradient(#000 30%, transparent 92%);
             mask-image: linear-gradient(90deg, transparent, #000 70%), linear-gradient(#000 30%, transparent 92%); }
 }
+
+/* 作品頁：使用工具（圖示＋名稱） */
+.meta-tools dd { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.meta-tools span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.meta-tools img { flex: none; width: 18px; height: 18px; object-fit: contain; }
+
+/* ===== 首頁作品五張：上排兩張、下排三張；平板兩欄，最後一張佔滿 ===== */
+@media (min-width: 1100px) {
+  .work .work-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .work .card { grid-column: span 2; }
+  .work .card:nth-child(-n+2) { grid-column: span 3; }
+}
+@media (min-width: 760px) and (max-width: 1099px) {
+  .work .card:last-child { grid-column: 1 / -1; }
+  .work .card:last-child .card-cover { aspect-ratio: 21 / 9; }
+}
+
+/* ===== 文件比對系統 ===== */
+.dc-block { margin-top: 40px; }
+.flow-grid { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
+.flow-grid .shot { display: block; width: 100%; height: auto; }
+.flow-grid h4 { margin-top: 20px; font-size: var(--fs-h5); }
+.flow-grid h4 span { margin-right: 10px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.flow-grid p { margin-top: 6px; color: var(--ink-2); }
+.dc-key { display: block; width: 100%; height: auto; margin-top: 32px; }
+@media (max-width: 640px) { .flow-grid { grid-template-columns: 1fr; gap: 32px; } }
+.dc-insight { margin-top: 32px; }
+
+/* 手機欄寬放不下一整個短句時，改用一般斷行，避免句號、逗號被擠到行首 */
+@media (max-width: 560px) {
+  h1, h2, h3, h4,
+  .kpi > span, .kpi-label, .scene p, .persona-focus, .persona-change, .card p, .card .metric,
+  .intro-text, .project-lead, .core-text p, .core-why p, .feature p, .ai-col li, .lessons li, .case-section p, .case-section li,
+  .hours-legend li, .steps p, .outcomes p, .finding p, .pain p, .note, .chapter-lead, .scenes-lead, .highlights-lead, .journey-lead { word-break: normal; overflow-wrap: break-word; text-wrap: pretty; }
+}
+
+/* 文件關聯分析：核心流程四步驟，電腦版排成一列、平板兩欄、手機一欄 */
+@media (min-width: 1000px) {
+  .flow-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .flow-grid h4 { margin-top: 16px; font-size: var(--fs-body); }
+  .flow-grid h4 span { display: block; margin: 0 0 2px; }
+  .flow-grid p { font-size: 15px; }
+}
+@media (min-width: 641px) and (max-width: 999px) { .flow-grid { gap: 32px 24px; } }
+
+/* 文件關聯分析：成果的改版前後對照 */
+.ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.ba-card { display: flex; flex-direction: column; padding: 32px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.ba-after { border: 2px solid var(--accent); padding: 31px; }
+.ba-label { width: fit-content; padding: 4px 14px; border-radius: 999px; background: rgba(0, 0, 0, .07); color: var(--ink-2); font-size: 15px; font-weight: 700; }
+.ba-after .ba-label { background: var(--accent); color: #fff; }
+.ba-card h3 { margin-top: 12px; font-size: var(--fs-h5); }
+.ba-art { display: flex; align-items: center; justify-content: center; margin-top: 24px; aspect-ratio: 16 / 10; }
+.ba-art > img { display: block; width: auto; max-width: 100%; height: 100%; object-fit: contain; }
+.ba-tabs { gap: 12px; }
+.ba-tabs figure { flex: 1 1 0; min-width: 0; margin: 0; }
+.ba-tabs img { display: block; width: 100%; height: auto; }
+.ba-tabs figcaption { margin-top: 10px; text-align: center; font-size: 14px; color: var(--ink-2); }
+.ba-swap { flex: none; color: var(--accent); }
+.ba-card ul { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; }
+.ba-card li { position: relative; padding-left: 28px; color: var(--ink-2); }
+.ba-card li::before { position: absolute; left: 2px; top: 0; font-weight: 700; content: "✕"; color: #8a8a8a; }
+.ba-after li { color: inherit; font-weight: 500; }
+.ba-after li::before { content: "✓"; color: var(--accent); }
+.ba-quote { margin-top: 32px; padding-left: 24px; border-left: 4px solid var(--accent); font-size: clamp(20px, 2vw, 26px); line-height: 1.6; text-wrap: balance; }
+.ba-quote strong { color: var(--accent); }
+@media (max-width: 860px) {
+  .ba { grid-template-columns: 1fr; }
+  .ba-card, .ba-after { padding: 24px 20px; }
+  .ba-art { aspect-ratio: auto; }
+  .ba-art > img { width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+  .ba-tabs { flex-direction: column; }
+  .ba-tabs figure { flex: none; width: 100%; }
+  .ba-swap { transform: rotate(90deg); }
+}
+.ba-quote + .ba { margin-top: 32px; }
+/* 改版後用綠色，表示優化 */
+.ba-after { --good: #2f7d62; border-color: var(--good); }
+.ba-after .ba-label { background: var(--good); }
+.ba-after li::before { color: var(--good); }
+
+/* 使用者訪談：舊版的問題，左側文字、右側兩個分頁來回切換的示意圖 */
+.dc-old { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: center; }
+.dc-old ul { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 14px; }
+.dc-old li { position: relative; padding-left: 28px; color: var(--ink-2); text-wrap: pretty; }
+.dc-old li::before { content: "✕"; position: absolute; left: 2px; top: 0; font-weight: 700; color: var(--accent); }
+.dc-old li b { display: block; color: var(--ink, #1d1d1f); }
+.ba-tabs { display: flex; align-items: center; justify-content: center; }
+@media (max-width: 900px) { .dc-old { grid-template-columns: 1fr; gap: 28px; } }
