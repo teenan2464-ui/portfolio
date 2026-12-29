@@ -16,7 +16,7 @@ if (toggle && nav) {
   }));
 }
 
-// 點選單外面時收起「其他作品」下拉
+// 點選單外面時收起「作品」下拉
 document.addEventListener('click', (e) => {
   document.querySelectorAll('details.menu[open]').forEach((d) => {
     if (!d.contains(e.target)) d.removeAttribute('open');
@@ -35,7 +35,7 @@ const buildCaseToc = () => {
     items.push([sec.id, sec.querySelector('h2').textContent.split('：')[0]]);
   });
   const next = document.querySelector('.case-next');
-  if (next) { next.id ||= 'more-work'; items.push([next.id, T('其他作品', 'More Work')]); }
+  if (next) { next.id ||= 'more-work'; items.push([next.id, T('作品', 'Work')]); }
   const nav = document.createElement('nav');
   nav.className = 'toc'; nav.id = 'toc'; nav.setAttribute('aria-label', T('本頁目錄', 'On this page'));
   nav.innerHTML = `<ol class="toc-list">${items.map(([id, label]) => `<li><a href="#${id}" data-sections="${id}">${label}</a></li>`).join('')}</ol>`;
