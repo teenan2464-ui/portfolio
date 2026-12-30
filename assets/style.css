@@ -1292,7 +1292,7 @@ html[lang="en"] .whd-stage, html[lang="en"] .cjd-stage { font-family: "Inter", "
   .dc-process .dl { padding: 28px 20px; }
 }
 
-/* 文件關聯分析：成果，三張卡片各有改版前、改版後 */
+/* 文件關聯分析：成果，兩張卡片各有改版前、改版後 */
 .dc-results { padding-bottom: clamp(64px, 8vw, 120px); }
 .core-plain .flow-grid { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .core-plain .flow-grid li { container-type: inline-size; padding: 24px 20px 28px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: var(--glass-shadow); }
@@ -1310,5 +1310,8 @@ html[lang="en"] .whd-stage, html[lang="en"] .cjd-stage { font-family: "Inter", "
   .b4 { grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); gap: 12px; align-items: start; }
   .b4-arrow { width: 24px; height: 24px; align-self: center; transform: none; }
 }
-@media (min-width: 900px) { .core-plain .flow-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1000px) { .core-plain .flow-grid li { padding: 28px 28px 32px; } }
+@container (min-width: 760px) {
+  .b4 { grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); gap: 24px; }
+  .b4-arrow { width: 36px; height: 36px; }
+}
+@media (min-width: 1000px) { .core-plain .flow-grid li { padding: 32px 40px 36px; } }
