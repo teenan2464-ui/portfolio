@@ -555,3 +555,19 @@ document.querySelectorAll('.lang-switch').forEach((a) => a.addEventListener('cli
   url.hash = cur && scrollY > 80 ? cur.id : '';
   a.href = url.href;
 }));
+
+/* 工作經歷的公司背景：手機版預先收起、點標題展開；較寬的畫面一律展開 */
+(function () {
+  var items = document.querySelectorAll('.exp-bg');
+  if (!items.length) return;
+  var mq = window.matchMedia('(max-width: 640px)');
+  function sync() {
+    items.forEach(function (d) {
+      d.open = !mq.matches;
+      var s = d.querySelector('summary');
+      if (mq.matches) s.removeAttribute('tabindex'); else s.setAttribute('tabindex', '-1');
+    });
+  }
+  sync();
+  mq.addEventListener('change', sync);
+})();
